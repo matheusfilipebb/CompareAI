@@ -65,6 +65,8 @@ fun ResultsScreen(
     rankingResults: List<DecisionResult>,
     idealPositive: List<Double>,
     idealNegative: List<Double>,
+    normalizedWeightedMatrix: List<List<Double>>,
+    matrixProducts: List<br.ufu.facom.compareai.data.model.Product>,
     onBackClick: () -> Unit,
     onHomeClick: () -> Unit
 ) {
@@ -266,6 +268,13 @@ fun ResultsScreen(
 
                             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
+                            Text("Matriz normalizada ponderada", fontWeight = FontWeight.Bold)
+                            normalizedWeightedMatrix.forEachIndexed { i, row ->
+                                Text(matrixProducts.getOrNull(i)?.name ?: "Alternativa ${i + 1}", fontWeight = FontWeight.SemiBold)
+                                Text(row.mapIndexed { j, value -> "${category.criteria[j].id}: %.4f".format(value) }.joinToString("  |  "), fontSize = 12.sp)
+                                Spacer(Modifier.height(8.dp))
+                            }
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                             category.criteria.forEachIndexed { j, criterion ->
                                 val idealPos = if (j < idealPositive.size) idealPositive[j] else 0.0
                                 val idealNeg = if (j < idealNegative.size) idealNegative[j] else 0.0

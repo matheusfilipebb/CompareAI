@@ -2,6 +2,12 @@ package br.ufu.facom.compareai
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.ui.unit.dp
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
@@ -51,6 +57,7 @@ fun CompareAiApp(
     val navController = rememberNavController()
     val categories by viewModel.categories.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
+    val catalogSource by viewModel.catalogSource.collectAsState()
 
     NavHost(
         navController = navController,
@@ -67,13 +74,27 @@ fun CompareAiApp(
         }
 
         composable(Screen.Categories.route) {
-            CategoriesScreen(
-                categories = categories,
-                onSelectCategory = { categoryId ->
-                    viewModel.selectCategory(categoryId)
-                    navController.navigate(Screen.Products.route)
+            when (val state = uiState) {
+                is DecisionUiState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                is DecisionUiState.Error -> Column(
+                    Modifier.fillMaxSize().padding(24.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("Não foi possível carregar o catálogo.")
+                    Text(state.message)
+                    Button(onClick = viewModel::loadCategories) { Text("Tentar novamente") }
                 }
-            )
+                else -> CategoriesScreen(
+                    categories = categories,
+                    catalogSource = catalogSource,
+                    onRefresh = viewModel::loadCategories,
+                    onSelectCategory = { categoryId ->
+                        viewModel.selectCategory(categoryId)
+                        navController.navigate(Screen.Products.route)
+                    }
+                )
+            }
         }
 
         composable(Screen.Products.route) {
@@ -219,6 +240,8 @@ fun CompareAiApp(
         }
 
         composable(Screen.Results.route) {
+            val returnToSummary = { viewModel.returnToEvaluation(); navController.popBackStack(); Unit }
+            BackHandler(onBack = returnToSummary)
             when (val state = uiState) {
                 is DecisionUiState.Success -> {
                     ResultsScreen(
@@ -226,7 +249,9 @@ fun CompareAiApp(
                         rankingResults = state.rankingResults,
                         idealPositive = state.idealPositive,
                         idealNegative = state.idealNegative,
-                        onBackClick = { navController.popBackStack() },
+                        normalizedWeightedMatrix = state.normalizedWeightedMatrix,
+                        matrixProducts = state.matrixProducts,
+                        onBackClick = returnToSummary,
                         onHomeClick = {
                             viewModel.resetToCategorySelection()
                             navController.navigate(Screen.Categories.route) {

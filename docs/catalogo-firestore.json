@@ -1,0 +1,626 @@
+[
+  {
+    "id": "notebooks_corporativos",
+    "name": "Notebooks Corporativos",
+    "description": "Seleção de equipamentos de TI para equipes de desenvolvimento de software.",
+    "iconName": "laptop",
+    "criteria": [
+      {
+        "id": "C1",
+        "name": "Desempenho CPU/RAM",
+        "type": "BENEFIT",
+        "unit": "Pts Benchmark",
+        "description": "Score quantitativo em benchmarks de processamento (quanto maior, melhor)"
+      },
+      {
+        "id": "C2",
+        "name": "Preço de Aquisição",
+        "type": "COST",
+        "unit": "R$",
+        "description": "Valor total de compra (quanto menor, melhor)"
+      },
+      {
+        "id": "C3",
+        "name": "Autonomia de Bateria",
+        "type": "BENEFIT",
+        "unit": "Horas",
+        "description": "Tempo estimado de uso contínuo (quanto maior, melhor)"
+      },
+      {
+        "id": "C4",
+        "name": "Peso / Portabilidade",
+        "type": "COST",
+        "unit": "Kg",
+        "description": "Massa total do equipamento (quanto menor, melhor)"
+      },
+      {
+        "id": "C5",
+        "name": "Qualidade de Construção",
+        "type": "BENEFIT",
+        "unit": "Nota (1-10)",
+        "description": "Avaliação de chassi, tela e teclado (quanto maior, melhor)"
+      }
+    ],
+    "pairwiseMatrix": [
+      {
+        "row": [
+          1.0,
+          3.0,
+          2.0,
+          4.0,
+          3.0
+        ]
+      },
+      {
+        "row": [
+          0.3333333333333333,
+          1.0,
+          0.5,
+          2.0,
+          1.0
+        ]
+      },
+      {
+        "row": [
+          0.5,
+          2.0,
+          1.0,
+          3.0,
+          2.0
+        ]
+      },
+      {
+        "row": [
+          0.25,
+          0.5,
+          0.3333333333333333,
+          1.0,
+          0.5
+        ]
+      },
+      {
+        "row": [
+          0.3333333333333333,
+          1.0,
+          0.5,
+          2.0,
+          1.0
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": "p1",
+        "name": "Notebook A (Workstation)",
+        "model": "ThinkPad P16 G2",
+        "manufacturer": "Lenovo",
+        "values": {
+          "C1": 9200.0,
+          "C2": 14500.0,
+          "C3": 7.5,
+          "C4": 2.4,
+          "C5": 9.5
+        },
+        "imageUrl": "https://p4-ofp.static.pub/fes/cms/2024/04/29/ufet7vljor0g89d47kmfqizm50hrpv376555.png?height=584&width=584",
+        "imageCredit": "Lenovo - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.lenovo.com/us/en/p/laptops/thinkpad/thinkpadp/thinkpad-p16-gen-2-16-inch-intel/len101t0069"
+      },
+      {
+        "id": "p2",
+        "name": "Notebook B (Ultrabook)",
+        "model": "MacBook Pro 14 M3",
+        "manufacturer": "Apple",
+        "values": {
+          "C1": 8400.0,
+          "C2": 12900.0,
+          "C3": 16.0,
+          "C4": 1.5,
+          "C5": 9.0
+        },
+        "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m3-spacegray-202402?.v=b0cvRE9zdWs4SDJUODA1NlFVU0JIeWtBOTB1dEg4Nk5IakFHanZKR0lYZGVRRTl4dExhSmIwVE1lWm96TS9EQlFzSzE1ViswYzNCWDZvT3prV0hranNOUXNCS1AzRGtiYUsvdHMyZG1jSmR0Uk1Ga1JPRzNOekVJbm1wdHpBWXc&fmt=jpeg&hei=1144&qlt=90&wid=1144",
+        "imageCredit": "Apple - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://support.apple.com/en-gb/117735"
+      },
+      {
+        "id": "p3",
+        "name": "Notebook C (Intermediário)",
+        "model": "Dell Vostro 5630",
+        "manufacturer": "Dell",
+        "values": {
+          "C1": 6500.0,
+          "C2": 6200.0,
+          "C3": 9.0,
+          "C4": 1.9,
+          "C5": 7.5
+        },
+        "imageUrl": "https://www.dellonline.co.za/cdn/shop/files/8A94CD1D-A00E-4554-AEC5-59285E7CE5AB_154222_800x.jpg?v=1717596857",
+        "imageCredit": "Imagem de catálogo Dell (direitos do titular)",
+        "imageSourceUrl": "https://www.dellonline.co.za/products/dell-vostro-5630-16-inch-core-i5-1340p-8gb-ram-256gb-ssd-win-11-pro-laptop-174259"
+      },
+      {
+        "id": "p4",
+        "name": "Notebook D (Robustness)",
+        "model": "ASUS TUF Gaming A15",
+        "manufacturer": "ASUS",
+        "values": {
+          "C1": 7800.0,
+          "C2": 8100.0,
+          "C3": 8.0,
+          "C4": 2.2,
+          "C5": 8.0
+        },
+        "imageUrl": "https://press.asus.com/assets/w_1200%2Ch_630/741b614f-58d0-49ab-b1bb-7430e5bf15c9/ASUS%20TUF%20Gaming%20A15%20%28FA507%29_2.png",
+        "imageCredit": "ASUS Press — TUF Gaming A15 FA507 (direitos do titular)",
+        "imageSourceUrl": "https://press.asus.com/media/photos/33/albums/458/"
+      }
+    ]
+  },
+  {
+    "id": "smartphones_premium",
+    "name": "Smartphones Premium",
+    "description": "Comparativo de dispositivos móveis topo de linha.",
+    "iconName": "phone",
+    "criteria": [
+      {
+        "id": "C1",
+        "name": "Desempenho (Geekbench)",
+        "type": "BENEFIT",
+        "unit": "Pts",
+        "description": "Pontuação em benchmark multi-core"
+      },
+      {
+        "id": "C2",
+        "name": "Preço de Venda",
+        "type": "COST",
+        "unit": "R$",
+        "description": "Preço de mercado no varejo"
+      },
+      {
+        "id": "C3",
+        "name": "Qualidade de Câmeras",
+        "type": "BENEFIT",
+        "unit": "Nota (1-10)",
+        "description": "Score de foto e gravação de vídeo"
+      },
+      {
+        "id": "C4",
+        "name": "Autonomia de Bateria",
+        "type": "BENEFIT",
+        "unit": "mAh",
+        "description": "Capacidade nominal e eficiência da bateria"
+      },
+      {
+        "id": "C5",
+        "name": "Armazenamento Interno",
+        "type": "BENEFIT",
+        "unit": "GB",
+        "description": "Espaço de armazenamento flash do modelo base"
+      }
+    ],
+    "pairwiseMatrix": [
+      {
+        "row": [
+          1.0,
+          2.0,
+          3.0,
+          2.0,
+          4.0
+        ]
+      },
+      {
+        "row": [
+          0.5,
+          1.0,
+          2.0,
+          1.0,
+          3.0
+        ]
+      },
+      {
+        "row": [
+          0.3333333333333333,
+          0.5,
+          1.0,
+          0.5,
+          2.0
+        ]
+      },
+      {
+        "row": [
+          0.5,
+          1.0,
+          2.0,
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "row": [
+          0.25,
+          0.3333333333333333,
+          0.5,
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": "sp1",
+        "name": "Smartphone Flagship A",
+        "model": "Galaxy S24 Ultra",
+        "manufacturer": "Samsung",
+        "values": {
+          "C1": 7200.0,
+          "C2": 7800.0,
+          "C3": 9.5,
+          "C4": 5000.0,
+          "C5": 512.0
+        },
+        "imageUrl": "https://api.samsungmobilepress.com/api/v1/file/FC05AE750AD6EB0673D9E9D4C157D4FDCA91C0319D37B2827A4ACC850D3D124959298BB89A1D18EEB9531CE7B6BDB56BB43890C99A07EF46FFD865333FEC385C3A4ECDA52E32E217D32C2807BAAF403A9124FE24BD2AD9F141EA995A91D14E9095EC253173B6A26FE1DB745A586CC1ADDE7D6D440FA45C94CA365A5CF1A540E7",
+        "imageCredit": "Samsung - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.samsungmobilepress.com/media-assets/galaxy-s24-ultra?tab=images"
+      },
+      {
+        "id": "sp2",
+        "name": "Smartphone B (Foco Câmera)",
+        "model": "iPhone 15 Pro Max",
+        "manufacturer": "Apple",
+        "values": {
+          "C1": 7100.0,
+          "C2": 8900.0,
+          "C3": 9.8,
+          "C4": 4422.0,
+          "C5": 256.0
+        },
+        "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-iphone-15-pro-max-naturaltitanium-202412?.v=dkRYUzNIZktUUlpiYVJibmhmNTFOVUpNZ1R1L2lwTjc3NlN5K2tqbmltS2wzZ2l0Q2Y3RXpnREt1U2lXUUgvWXNETUxnTVRPWWJvUTlpM2FJUGV5cWdnTU1qVDJZRE9RY2VRblBUT0J5NldhbkVFUUVsQ2pQc2lTVURLeVlMdkhqeFFxSVJXVFEyak5aRXM1amV5dXZB&fmt=jpeg&hei=1144&qlt=90&wid=1144",
+        "imageCredit": "Apple - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.apple.com/shop/product/fu683ll/a/refurbished-iphone-15-pro-max-256gb-natural-titanium-unlocked"
+      },
+      {
+        "id": "sp3",
+        "name": "Smartphone C (Custo-Benefício)",
+        "model": "Poco F6 Pro",
+        "manufacturer": "Xiaomi",
+        "values": {
+          "C1": 6300.0,
+          "C2": 3500.0,
+          "C3": 8.0,
+          "C4": 5000.0,
+          "C5": 512.0
+        },
+        "imageUrl": "https://img.yec.tw/zp/MerchandiseImages/54D79035A1-SP-17092982.jpg",
+        "imageCredit": "Imagem de catálogo POCO / Yahoo Shopping (direitos do titular)",
+        "imageSourceUrl": "https://tw.buy.yahoo.com/gdsale/POCO-F6-Pro-12G-512G-6-67%E5%90%8B-%E5%85%AB%E6%A0%B8%E5%BF%835G%E6%99%BA%E6%85%A7%E5%9E%8B%E6%89%8B%E6%A9%9F-11105553.html"
+      },
+      {
+        "id": "sp4",
+        "name": "Smartphone D (Bateria)",
+        "model": "ROG Phone 8 Pro",
+        "manufacturer": "ASUS",
+        "values": {
+          "C1": 7000.0,
+          "C2": 6500.0,
+          "C3": 8.3,
+          "C4": 5500.0,
+          "C5": 512.0
+        },
+        "imageUrl": "https://dlcdnwebimgs.asus.com/gain/B7CAAEAE-B703-45D0-B037-7200CAD1ED5F/w1000/h732",
+        "imageCredit": "ASUS ROG - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://rog.asus.com/phones/rog-phone-8-pro/gallery/"
+      }
+    ]
+  },
+  {
+    "id": "veiculos_eletricos",
+    "name": "Veículos Elétricos",
+    "description": "Avaliação de automóveis sustentáveis para frotas e uso pessoal.",
+    "iconName": "ev",
+    "criteria": [
+      {
+        "id": "C1",
+        "name": "Autonomia Elétrica",
+        "type": "BENEFIT",
+        "unit": "Km",
+        "description": "Alcance estimado com 100% de carga"
+      },
+      {
+        "id": "C2",
+        "name": "Preço de Aquisição",
+        "type": "COST",
+        "unit": "R$",
+        "description": "Valor de nota fiscal"
+      },
+      {
+        "id": "C3",
+        "name": "Tempo Carga Rápida",
+        "type": "COST",
+        "unit": "Minutos",
+        "description": "Tempo de recarga de 20% a 80% em DC"
+      },
+      {
+        "id": "C4",
+        "name": "Custo do Seguro Anual",
+        "type": "COST",
+        "unit": "R$",
+        "description": "Estimativa de apólice anual"
+      },
+      {
+        "id": "C5",
+        "name": "Pacote Segurança ADAS",
+        "type": "BENEFIT",
+        "unit": "Nota (1-10)",
+        "description": "Sistemas avançados de assistência ao condutor"
+      }
+    ],
+    "pairwiseMatrix": [
+      {
+        "row": [
+          1.0,
+          3.0,
+          2.0,
+          3.0,
+          2.0
+        ]
+      },
+      {
+        "row": [
+          0.3333333333333333,
+          1.0,
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      {
+        "row": [
+          0.5,
+          2.0,
+          1.0,
+          2.0,
+          1.0
+        ]
+      },
+      {
+        "row": [
+          0.3333333333333333,
+          1.0,
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      {
+        "row": [
+          0.5,
+          2.0,
+          1.0,
+          2.0,
+          1.0
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": "ev1",
+        "name": "Veículo Elétrico A",
+        "model": "BYD Seal",
+        "manufacturer": "BYD",
+        "values": {
+          "C1": 520.0,
+          "C2": 296800.0,
+          "C3": 30.0,
+          "C4": 8500.0,
+          "C5": 9.2
+        },
+        "imageUrl": "https://cdn.appdealersites.com.br/jrca/byd/conteudo/desk%20seal.png",
+        "imageCredit": "BYD - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.sagabyd.com.br/"
+      },
+      {
+        "id": "ev2",
+        "name": "Veículo Elétrico B",
+        "model": "Volvo EX30",
+        "manufacturer": "Volvo",
+        "values": {
+          "C1": 476.0,
+          "C2": 229900.0,
+          "C3": 26.0,
+          "C4": 7200.0,
+          "C5": 9.5
+        },
+        "imageUrl": "https://mediaservices.arval.com/Large_1.5_x1/Colors_PNG2048/BE-nl/Volvo/EX30/2024/5SUV/24ex30evultrasu1b/volvo_24ex30evultrasu1b_lowaggressive_cloud-blue.png",
+        "imageCredit": "Volvo Cars - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.arval.be/en-be/sme-selfemployed/operational-leasing/volvo/volvo-ex30-1"
+      },
+      {
+        "id": "ev3",
+        "name": "Veículo Híbrido C",
+        "model": "Toyota Corolla Cross HEV",
+        "manufacturer": "Toyota",
+        "values": {
+          "C1": 650.0,
+          "C2": 210000.0,
+          "C3": 15.0,
+          "C4": 5500.0,
+          "C5": 8.0
+        },
+        "imageUrl": "https://static.autodromo.com.br/uploads/0eeabcc5-3e90-4677-83fa-4c082b7b322f_COROLLA-CROSS-XRX-HIBRIDO-IMAGEM%20PRINCIPAL.webp",
+        "imageCredit": "Toyota / Toyolex - imagem de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.toyolex.com.br/modelos/corolla-cross-hybrid-2026-4354"
+      },
+      {
+        "id": "ev4",
+        "name": "Veículo Elétrico D",
+        "model": "GWM Ora 03 GT",
+        "manufacturer": "GWM",
+        "values": {
+          "C1": 400.0,
+          "C2": 184000.0,
+          "C3": 35.0,
+          "C4": 5200.0,
+          "C5": 8.8
+        },
+        "imageUrl": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/news/2025/ora-03-2026/galeria-ora2026.jpg",
+        "imageCredit": "GWM - imagem oficial de catálogo (direitos do titular)",
+        "imageSourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2025/gwm-brasil-apresenta-linha-2026-do-ora-03-com-nova-identidade-visual-e-mais-tecnologia"
+      }
+    ]
+  },
+  {
+    "id": "provedores_nuvem",
+    "name": "Provedores de Nuvem",
+    "description": "Análise B2B de serviços de infraestrutura Cloud (IaaS/PaaS).",
+    "iconName": "cloud",
+    "criteria": [
+      {
+        "id": "C1",
+        "name": "Custo Instância Padrão",
+        "type": "COST",
+        "unit": "USD/hora",
+        "description": "Preço de computação On-Demand para máquina quad-core"
+      },
+      {
+        "id": "C2",
+        "name": "Disponibilidade (SLA)",
+        "type": "BENEFIT",
+        "unit": "% Uptime",
+        "description": "Garantia contratual de disponibilidade de serviço"
+      },
+      {
+        "id": "C3",
+        "name": "Latência Média Rede",
+        "type": "COST",
+        "unit": "ms",
+        "description": "Tempo médio de resposta para a região Brasil/América do Sul"
+      },
+      {
+        "id": "C4",
+        "name": "Ecossistema / Suporte",
+        "type": "BENEFIT",
+        "unit": "Nota (1-10)",
+        "description": "Variedade de serviços gerenciados e suporte técnico"
+      },
+      {
+        "id": "C5",
+        "name": "Desempenho I/O Disco",
+        "type": "BENEFIT",
+        "unit": "IOPS",
+        "description": "Capacidade de leitura e escrita por segundo"
+      }
+    ],
+    "pairwiseMatrix": [
+      {
+        "row": [
+          1.0,
+          0.5,
+          2.0,
+          1.0,
+          0.5
+        ]
+      },
+      {
+        "row": [
+          2.0,
+          1.0,
+          3.0,
+          2.0,
+          1.0
+        ]
+      },
+      {
+        "row": [
+          0.5,
+          0.3333333333333333,
+          1.0,
+          0.5,
+          0.3333333333333333
+        ]
+      },
+      {
+        "row": [
+          1.0,
+          0.5,
+          2.0,
+          1.0,
+          0.5
+        ]
+      },
+      {
+        "row": [
+          2.0,
+          1.0,
+          3.0,
+          2.0,
+          1.0
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": "cl1",
+        "name": "Provedor A (AWS)",
+        "model": "EC2 m6i.xlarge",
+        "manufacturer": "Amazon Web Services",
+        "values": {
+          "C1": 0.192,
+          "C2": 99.99,
+          "C3": 18.0,
+          "C4": 9.8,
+          "C5": 16000.0
+        },
+        "imageUrl": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws.svg",
+        "imageCredit": "Amazon Web Services - logotipo da marca / SVG Logos",
+        "imageSourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/aws.svg"
+      },
+      {
+        "id": "cl2",
+        "name": "Provedor B (Azure)",
+        "model": "D4s_v5",
+        "manufacturer": "Microsoft Azure",
+        "values": {
+          "C1": 0.188,
+          "C2": 99.95,
+          "C3": 22.0,
+          "C4": 9.2,
+          "C5": 12800.0
+        },
+        "imageUrl": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/microsoft-azure.svg",
+        "imageCredit": "Microsoft Azure - logotipo da marca / SVG Logos",
+        "imageSourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/microsoft-azure.svg"
+      },
+      {
+        "id": "cl3",
+        "name": "Provedor C (GCP)",
+        "model": "n2-standard-4",
+        "manufacturer": "Google Cloud",
+        "values": {
+          "C1": 0.176,
+          "C2": 99.95,
+          "C3": 20.0,
+          "C4": 8.9,
+          "C5": 15000.0
+        },
+        "imageUrl": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/google-cloud.svg",
+        "imageCredit": "Google Cloud - logotipo da marca / SVG Logos",
+        "imageSourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/google-cloud.svg"
+      },
+      {
+        "id": "cl4",
+        "name": "Provedor D (OCI)",
+        "model": "VM.Standard3.Flex",
+        "manufacturer": "Oracle Cloud",
+        "values": {
+          "C1": 0.12,
+          "C2": 99.9,
+          "C3": 35.0,
+          "C4": 7.8,
+          "C5": 10000.0
+        },
+        "imageUrl": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/oracle.svg",
+        "imageCredit": "Oracle - logotipo da marca / SVG Logos",
+        "imageSourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/oracle.svg"
+      }
+    ]
+  }
+]

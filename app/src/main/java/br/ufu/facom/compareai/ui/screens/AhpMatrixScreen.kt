@@ -299,6 +299,12 @@ fun ConsistencyStatusCard(ahpResult: AhpResult) {
                 )
 
                 Text(
+                    text = "λmáx = %.4f  |  IC = %.4f".format(ahpResult.maxEigenvalue, ahpResult.consistencyIndex),
+                    fontSize = 13.sp,
+                    color = textColor
+                )
+
+                Text(
                     text = if (isOk)
                         "Os julgamentos da matriz são coerentes. Você pode avançar para o ranking."
                     else

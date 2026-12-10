@@ -21,6 +21,7 @@ sealed interface DecisionUiState {
         val ahpResult: AhpResult,
         val rankingResults: List<DecisionResult>,
         val normalizedWeightedMatrix: List<List<Double>>,
+        val matrixProducts: List<Product>,
         val idealPositive: List<Double>,
         val idealNegative: List<Double>
     ) : DecisionUiState

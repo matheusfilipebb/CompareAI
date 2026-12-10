@@ -25,16 +25,15 @@ object TopsisEngine {
         val m = products.size
         val n = criteria.size
 
-        if (m == 0 || n == 0) {
-            return TopsisCalculationDetails(emptyList(), emptyList(), emptyList(), emptyList())
-        }
+        require(DecisionValidation.validProducts(products, criteria)) { "Valores de produtos inválidos." }
+        require(weights.size == n && weights.all { it.isFinite() && it >= 0.0 } && kotlin.math.abs(weights.sum() - 1.0) < 0.001) { "Pesos inválidos." }
 
         val rawMatrix = Array(m) { DoubleArray(n) }
         for (i in 0 until m) {
             val p = products[i]
             for (j in 0 until n) {
                 val c = criteria[j]
-                rawMatrix[i][j] = p.values[c.id] ?: 0.0
+                rawMatrix[i][j] = p.values.getValue(c.id)
             }
         }
 
@@ -52,7 +51,7 @@ object TopsisEngine {
         for (i in 0 until m) {
             for (j in 0 until n) {
                 val r = rawMatrix[i][j] / normDenominators[j]
-                val w = if (j < weights.size) weights[j] else (1.0 / n)
+                val w = weights[j]
                 weightedMatrix[i][j] = r * w
             }
         }
@@ -98,7 +97,7 @@ object TopsisEngine {
             val dMinus = sqrt(sumSqDistNeg)
 
             val denomCC = dPlus + dMinus
-            val cc = if (denomCC > 0.0) dMinus / denomCC else 0.0
+            val cc = if (denomCC > 0.0) dMinus / denomCC else 0.5
 
             unrankedResults.add(
                 DecisionResult(
