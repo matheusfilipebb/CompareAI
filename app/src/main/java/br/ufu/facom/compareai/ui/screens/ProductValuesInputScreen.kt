@@ -31,10 +31,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import br.ufu.facom.compareai.domain.engine.DecisionValidation
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +53,17 @@ fun ProductValuesInputScreen(
     onNextClick: () -> Unit
 ) {
     val scrollState = rememberScrollState()
+    val drafts = remember(category.id, products.map { it.id }) {
+        mutableStateMapOf<Pair<String, String>, String>().apply {
+            products.forEach { product -> category.criteria.forEach { criterion ->
+                put(product.id to criterion.id, product.values[criterion.id]?.toString().orEmpty())
+            } }
+        }
+    }
+    val valid = products.size >= 2 && products.all { product -> category.criteria.all { criterion ->
+        DecisionValidation.validValue(drafts[product.id to criterion.id]?.replace(',', '.')?.toDoubleOrNull())
+    } }
+
 
     Scaffold(
         topBar = {
@@ -86,6 +96,7 @@ fun ProductValuesInputScreen(
                 ) {
                     Button(
                         onClick = onNextClick,
+                        enabled = valid,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(52.dp),
@@ -132,8 +143,13 @@ fun ProductValuesInputScreen(
                 ProductMatrixCard(
                     category = category,
                     product = product,
-                    onUpdateValue = { critId, newDouble ->
-                        onUpdateProductValue(product.id, critId, newDouble)
+                    drafts = drafts,
+                    onDraftChange = { critId, text ->
+                        drafts[product.id to critId] = text
+                        val parsed = text.replace(',', '.').toDoubleOrNull()
+                        if (parsed != null && DecisionValidation.validValue(parsed)) {
+                            onUpdateProductValue(product.id, critId, parsed)
+                        }
                     }
                 )
 
@@ -149,7 +165,8 @@ fun ProductValuesInputScreen(
 fun ProductMatrixCard(
     category: CategoryData,
     product: Product,
-    onUpdateValue: (criterionId: String, newValue: Double) -> Unit
+    drafts: Map<Pair<String, String>, String>,
+    onDraftChange: (criterionId: String, text: String) -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -178,15 +195,8 @@ fun ProductMatrixCard(
             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
             category.criteria.forEach { criterion ->
-                val currentValDouble = product.values[criterion.id] ?: 0.0
-                var textValue by remember(currentValDouble) {
-                    mutableStateOf(
-                        if (currentValDouble % 1.0 == 0.0)
-                            currentValDouble.toInt().toString()
-                        else
-                            currentValDouble.toString()
-                    )
-                }
+                val textValue = drafts[product.id to criterion.id].orEmpty()
+                val invalid = !DecisionValidation.validValue(textValue.replace(',', '.').toDoubleOrNull())
 
                 Row(
                     modifier = Modifier
@@ -210,14 +220,10 @@ fun ProductMatrixCard(
 
                     OutlinedTextField(
                         value = textValue,
-                        onValueChange = { newStr ->
-                            textValue = newStr
-                            val parsed = newStr.toDoubleOrNull()
-                            if (parsed != null) {
-                                onUpdateValue(criterion.id, parsed)
-                            }
-                        },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        onValueChange = { onDraftChange(criterion.id, it) },
+                        isError = invalid,
+                        supportingText = { if (invalid) Text("Valor inválido") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.width(130.dp)
                     )

@@ -1,0 +1,74 @@
+{
+  "notebooks_corporativos": {
+    "p1": {
+      "credit": "Lenovo - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.lenovo.com/us/en/p/laptops/thinkpad/thinkpadp/thinkpad-p16-gen-2-16-inch-intel/len101t0069"
+    },
+    "p2": {
+      "credit": "Apple - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://support.apple.com/en-gb/117735"
+    },
+    "p3": {
+      "credit": "Imagem de catálogo Dell (direitos do titular)",
+      "sourceUrl": "https://www.dellonline.co.za/products/dell-vostro-5630-16-inch-core-i5-1340p-8gb-ram-256gb-ssd-win-11-pro-laptop-174259"
+    },
+    "p4": {
+      "credit": "ASUS Press — TUF Gaming A15 FA507 (direitos do titular)",
+      "sourceUrl": "https://press.asus.com/media/photos/33/albums/458/"
+    }
+  },
+  "smartphones_premium": {
+    "sp1": {
+      "credit": "Samsung - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.samsungmobilepress.com/media-assets/galaxy-s24-ultra?tab=images"
+    },
+    "sp2": {
+      "credit": "Apple - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.apple.com/shop/product/fu683ll/a/refurbished-iphone-15-pro-max-256gb-natural-titanium-unlocked"
+    },
+    "sp3": {
+      "credit": "Imagem de catálogo POCO / Yahoo Shopping (direitos do titular)",
+      "sourceUrl": "https://tw.buy.yahoo.com/gdsale/POCO-F6-Pro-12G-512G-6-67%E5%90%8B-%E5%85%AB%E6%A0%B8%E5%BF%835G%E6%99%BA%E6%85%A7%E5%9E%8B%E6%89%8B%E6%A9%9F-11105553.html"
+    },
+    "sp4": {
+      "credit": "ASUS ROG - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://rog.asus.com/phones/rog-phone-8-pro/gallery/"
+    }
+  },
+  "veiculos_eletricos": {
+    "ev1": {
+      "credit": "BYD - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.sagabyd.com.br/"
+    },
+    "ev2": {
+      "credit": "Volvo Cars - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.arval.be/en-be/sme-selfemployed/operational-leasing/volvo/volvo-ex30-1"
+    },
+    "ev3": {
+      "credit": "Toyota / Toyolex - imagem de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.toyolex.com.br/modelos/corolla-cross-hybrid-2026-4354"
+    },
+    "ev4": {
+      "credit": "GWM - imagem oficial de catálogo (direitos do titular)",
+      "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center/news/2025/gwm-brasil-apresenta-linha-2026-do-ora-03-com-nova-identidade-visual-e-mais-tecnologia"
+    }
+  },
+  "provedores_nuvem": {
+    "cl1": {
+      "credit": "Amazon Web Services - logotipo da marca / SVG Logos",
+      "sourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/aws.svg"
+    },
+    "cl2": {
+      "credit": "Microsoft Azure - logotipo da marca / SVG Logos",
+      "sourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/microsoft-azure.svg"
+    },
+    "cl3": {
+      "credit": "Google Cloud - logotipo da marca / SVG Logos",
+      "sourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/google-cloud.svg"
+    },
+    "cl4": {
+      "credit": "Oracle - logotipo da marca / SVG Logos",
+      "sourceUrl": "https://github.com/gilbarbara/logos/blob/main/logos/oracle.svg"
+    }
+  }
+}

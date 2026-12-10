@@ -1,0 +1,5 @@
+Notebooks Corporativos: RC=0.007392666820947381; vencedor=Notebook B (Ultrabook); CC=0.7033104451212175
+Smartphones Premium: RC=0.011005278028852958; vencedor=Smartphone C (Custo-Benefício); CC=0.7497420575360275
+Veículos Elétricos: RC=0.0029588864649460196; vencedor=Veículo Híbrido C; CC=0.8661796086207595
+Provedores de Nuvem: RC=0.0029637684611778987; vencedor=Provedor A (AWS); CC=0.6916770957374702
+Validações adicionais: OK

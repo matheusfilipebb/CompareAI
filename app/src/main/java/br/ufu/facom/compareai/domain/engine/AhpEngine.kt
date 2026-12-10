@@ -19,9 +19,7 @@ object AhpEngine {
 
     fun calculateWeightsAndConsistency(matrix: List<List<Double>>): AhpResult {
         val n = matrix.size
-        if (n == 0) {
-            return AhpResult(emptyList(), 0.0, 0.0, 0.0, true)
-        }
+        require(DecisionValidation.validMatrix(matrix, n)) { "Matriz AHP inválida." }
 
         val columnSums = DoubleArray(n) { 0.0 }
         for (j in 0 until n) {
@@ -59,7 +57,7 @@ object AhpEngine {
         val ri = RANDOM_INDEX_MAP[n] ?: 1.12
         val cr = if (ri > 0.0) absCi / ri else 0.0
 
-        val isConsistent = cr <= 0.10000001
+        val isConsistent = cr <= 0.10
 
         return AhpResult(
             weights = weights.toList(),

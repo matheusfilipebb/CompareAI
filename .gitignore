@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Local Firebase configuration / service account keys
+/app/google-services.json
+**/service-account*.json
+**/firebase-adminsdk*.json

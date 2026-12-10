@@ -1,12 +1,22 @@
 package br.ufu.facom.compareai.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import coil.compose.SubcomposeAsyncImage
+import coil.ImageLoader
+import coil.decode.SvgDecoder
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,6 +33,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -68,7 +79,29 @@ fun ProductDetailScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .padding(16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
+            val context = LocalContext.current
+            val imageLoader = remember(context) { ImageLoader.Builder(context).components { add(SvgDecoder.Factory()) }.build() }
+            if (!product.imageUrl.isNullOrBlank()) {
+                SubcomposeAsyncImage(
+                    model = product.imageUrl,
+                    imageLoader = imageLoader,
+                    contentDescription = "Imagem de ${product.name}",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth().height(170.dp),
+                    loading = { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Carregando imagem…") } },
+                    error = { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Imagem indisponível") } }
+                )
+            } else {
+                Text("Imagem não cadastrada", fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
+            }
+            product.imageCredit?.let { Text(it, fontSize = 10.sp, color = MaterialTheme.colorScheme.outline) }
+            val uriHandler = LocalUriHandler.current
+            product.imageSourceUrl?.takeIf { it.startsWith("https://") }?.let { url ->
+                TextButton(onClick = { runCatching { uriHandler.openUri(url) } }) { Text("Fonte e licença da imagem", fontSize = 11.sp) }
+            }
+            Spacer(Modifier.height(12.dp))
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),

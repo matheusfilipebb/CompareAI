@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.ElectricCar
 import androidx.compose.material.icons.filled.Laptop
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.ShoppingBag
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,7 +46,9 @@ import br.ufu.facom.compareai.data.model.CategoryData
 @Composable
 fun CategoriesScreen(
     categories: List<CategoryData>,
-    onSelectCategory: (String) -> Unit
+    onSelectCategory: (String) -> Unit,
+    catalogSource: String = "",
+    onRefresh: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -91,6 +94,8 @@ fun CategoriesScreen(
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
             )
 
+            Text("Fonte: $catalogSource", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+            OutlinedButton(onClick = onRefresh) { Text("Atualizar catálogo") }
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.fillMaxSize()

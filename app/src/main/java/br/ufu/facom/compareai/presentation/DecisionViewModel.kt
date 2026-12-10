@@ -12,10 +12,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import br.ufu.facom.compareai.data.source.CategorySourceFactory
+import br.ufu.facom.compareai.domain.engine.DecisionValidation
 
 class DecisionViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = DecisionRepository(application)
+    private val repository = DecisionRepository(CategorySourceFactory.create(application))
+    private var loadJob: Job? = null
+    private var lastEvaluation: DecisionUiState.CategorySelected? = null
+    private val _catalogSource = MutableStateFlow("")
+    val catalogSource: StateFlow<String> = _catalogSource.asStateFlow()
 
     private val _categories = MutableStateFlow<List<CategoryData>>(emptyList())
     val categories: StateFlow<List<CategoryData>> = _categories.asStateFlow()
@@ -28,16 +36,27 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun loadCategories() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _uiState.value = DecisionUiState.Loading
-            val list = repository.getCategories()
-            _categories.value = list
-            _uiState.value = DecisionUiState.Idle
+            try {
+                val catalog = repository.getCategories()
+                _categories.value = catalog.categories
+                _catalogSource.value = catalog.source
+                _uiState.value = DecisionUiState.Idle
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _categories.value = emptyList()
+                _catalogSource.value = ""
+                _uiState.value = DecisionUiState.Error(e.localizedMessage ?: "Falha ao carregar catálogo.")
+            }
         }
     }
 
     fun selectCategory(categoryId: String) {
         val category = _categories.value.find { it.id == categoryId } ?: return
+        lastEvaluation = null
         val currentMatrix = category.pairwiseMatrix.map { it.toList() }
         val ahpResult = AhpEngine.calculateWeightsAndConsistency(currentMatrix)
 
@@ -53,7 +72,7 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
         val currentState = _uiState.value as? DecisionUiState.CategorySelected ?: return
         val matrix = currentState.pairwiseMatrix.map { it.toMutableList() }.toMutableList()
 
-        if (rowIndex in matrix.indices && colIndex in matrix[rowIndex].indices) {
+        if (rowIndex != colIndex && value.isFinite() && value > 0.0 && rowIndex in matrix.indices && colIndex in matrix[rowIndex].indices) {
             matrix[rowIndex][colIndex] = value
             if (value != 0.0 && rowIndex != colIndex) {
                 matrix[colIndex][rowIndex] = 1.0 / value
@@ -70,6 +89,7 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
 
     fun updateProductValue(productId: String, criterionId: String, newValue: Double) {
         val currentState = _uiState.value as? DecisionUiState.CategorySelected ?: return
+        if (!DecisionValidation.validValue(newValue)) return
         val updatedProducts = currentState.selectedProducts.map { p ->
             if (p.id == productId) {
                 val newValues = p.values.toMutableMap()
@@ -99,7 +119,7 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
         val currentState = _uiState.value as? DecisionUiState.CategorySelected ?: return false
         val ahpResult = currentState.ahpResult
 
-        if (!ahpResult.isConsistent) {
+        if (!ahpResult.isConsistent || !DecisionValidation.validProducts(currentState.selectedProducts, currentState.category.criteria)) {
             return false
         }
 
@@ -109,11 +129,13 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
             weights = ahpResult.weights
         )
 
+        lastEvaluation = currentState
         _uiState.value = DecisionUiState.Success(
             category = currentState.category,
             ahpResult = ahpResult,
             rankingResults = topsisDetails.results,
             normalizedWeightedMatrix = topsisDetails.normalizedWeightedMatrix,
+            matrixProducts = currentState.selectedProducts,
             idealPositive = topsisDetails.idealPositive,
             idealNegative = topsisDetails.idealNegative
         )
@@ -121,7 +143,12 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
         return true
     }
 
+    fun returnToEvaluation() {
+        lastEvaluation?.let { _uiState.value = it }
+    }
+
     fun resetToCategorySelection() {
+        lastEvaluation = null
         _uiState.value = DecisionUiState.Idle
     }
 
@@ -133,8 +160,7 @@ class DecisionViewModel(application: Application) : AndroidViewModel(application
 
         _uiState.value = currentState.copy(
             pairwiseMatrix = defaultMatrix,
-            ahpResult = ahpResult,
-            selectedProducts = originalCategory.products
+            ahpResult = ahpResult
         )
     }
 }

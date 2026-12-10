@@ -1,0 +1,26 @@
+{
+  "notebooks_corporativos": {
+    "p1": "https://p4-ofp.static.pub/fes/cms/2024/04/29/ufet7vljor0g89d47kmfqizm50hrpv376555.png?height=584&width=584",
+    "p2": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m3-spacegray-202402?.v=b0cvRE9zdWs4SDJUODA1NlFVU0JIeWtBOTB1dEg4Nk5IakFHanZKR0lYZGVRRTl4dExhSmIwVE1lWm96TS9EQlFzSzE1ViswYzNCWDZvT3prV0hranNOUXNCS1AzRGtiYUsvdHMyZG1jSmR0Uk1Ga1JPRzNOekVJbm1wdHpBWXc&fmt=jpeg&hei=1144&qlt=90&wid=1144",
+    "p3": "https://www.dellonline.co.za/cdn/shop/files/8A94CD1D-A00E-4554-AEC5-59285E7CE5AB_154222_800x.jpg?v=1717596857",
+    "p4": "https://press.asus.com/assets/w_1200%2Ch_630/741b614f-58d0-49ab-b1bb-7430e5bf15c9/ASUS%20TUF%20Gaming%20A15%20%28FA507%29_2.png"
+  },
+  "smartphones_premium": {
+    "sp1": "https://api.samsungmobilepress.com/api/v1/file/FC05AE750AD6EB0673D9E9D4C157D4FDCA91C0319D37B2827A4ACC850D3D124959298BB89A1D18EEB9531CE7B6BDB56BB43890C99A07EF46FFD865333FEC385C3A4ECDA52E32E217D32C2807BAAF403A9124FE24BD2AD9F141EA995A91D14E9095EC253173B6A26FE1DB745A586CC1ADDE7D6D440FA45C94CA365A5CF1A540E7",
+    "sp2": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-iphone-15-pro-max-naturaltitanium-202412?.v=dkRYUzNIZktUUlpiYVJibmhmNTFOVUpNZ1R1L2lwTjc3NlN5K2tqbmltS2wzZ2l0Q2Y3RXpnREt1U2lXUUgvWXNETUxnTVRPWWJvUTlpM2FJUGV5cWdnTU1qVDJZRE9RY2VRblBUT0J5NldhbkVFUUVsQ2pQc2lTVURLeVlMdkhqeFFxSVJXVFEyak5aRXM1amV5dXZB&fmt=jpeg&hei=1144&qlt=90&wid=1144",
+    "sp3": "https://img.yec.tw/zp/MerchandiseImages/54D79035A1-SP-17092982.jpg",
+    "sp4": "https://dlcdnwebimgs.asus.com/gain/B7CAAEAE-B703-45D0-B037-7200CAD1ED5F/w1000/h732"
+  },
+  "veiculos_eletricos": {
+    "ev1": "https://cdn.appdealersites.com.br/jrca/byd/conteudo/desk%20seal.png",
+    "ev2": "https://mediaservices.arval.com/Large_1.5_x1/Colors_PNG2048/BE-nl/Volvo/EX30/2024/5SUV/24ex30evultrasu1b/volvo_24ex30evultrasu1b_lowaggressive_cloud-blue.png",
+    "ev3": "https://static.autodromo.com.br/uploads/0eeabcc5-3e90-4677-83fa-4c082b7b322f_COROLLA-CROSS-XRX-HIBRIDO-IMAGEM%20PRINCIPAL.webp",
+    "ev4": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/news/2025/ora-03-2026/galeria-ora2026.jpg"
+  },
+  "provedores_nuvem": {
+    "cl1": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws.svg",
+    "cl2": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/microsoft-azure.svg",
+    "cl3": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/google-cloud.svg",
+    "cl4": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/oracle.svg"
+  }
+}
